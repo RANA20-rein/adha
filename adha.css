@@ -1,0 +1,190 @@
+/* تصفير الإعدادات الأساسية */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #2c1654, #4a287a);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+}
+
+/* حاوية المطر والتأثيرات */
+.rain-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* بطاقة المعايدة */
+.card-container {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    padding: 30px;
+    border-radius: 24px;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    z-index: 10;
+    max-width: 400px;
+    width: 90%;
+    animation: fadeInCard 1.5s ease-out;
+}
+
+/* الدائرة البنفسجية متل الصورة */
+.circle-bg {
+    background: #6c429c;
+    border-radius: 50%;
+    width: 280px;
+    height: 280px;
+    margin: 0 auto 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    border: 4px solid #fff;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+.decorations {
+    font-size: 24px;
+    margin-bottom: 10px;
+    animation: float 3s ease-in-out infinite;
+}
+
+.main-title {
+    color: #fff;
+    font-size: 32px;
+    font-weight: bold;
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+    letter-spacing: 1px;
+}
+
+.sub-title {
+    color: #f0e6ff;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-top: 5px;
+}
+
+.sheep-delivery {
+    margin-top: 15px;
+}
+
+.sheep-emoji {
+    font-size: 45px;
+    display: inline-block;
+    animation: bounce 2s ease-in-out infinite;
+}
+
+.sheep-emoji.space {
+    animation-delay: 0.5s;
+    transform: scaleX(-1);
+}
+
+/* ستايل خانة الإسم الجديد */
+.name-input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 50px;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.15);
+    color: #fff;
+    text-align: center;
+    font-size: 16px;
+    outline: none;
+    transition: all 0.3s ease;
+    margin-bottom: 15px;
+}
+
+.name-input::placeholder {
+    color: #e0d0ff;
+}
+
+.name-input:focus {
+    border-color: #ffd700;
+    background: rgba(255, 255, 255, 0.25);
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+}
+
+/* ستايل النص المتغير الجديد */
+.personal-greeting {
+    color: #ffd700;
+    font-size: 22px;
+    margin-bottom: 15px;
+    font-weight: bold;
+    min-height: 26px; 
+    text-shadow: 1px 1px 5px rgba(0,0,0,0.2);
+}
+
+/* زر التفاعل */
+.btn-greet {
+    background: #ffd700;
+    color: #2c1654;
+    border: none;
+    padding: 12px 28px;
+    font-size: 18px;
+    font-weight: bold;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(255, 215, 0, 0.4);
+    transition: all 0.3s ease;
+    margin-top: 5px;
+    width: 100%;
+}
+
+.btn-greet:hover {
+    transform: scale(1.02);
+    background: #fff;
+    box-shadow: 0 8px 20px rgba(255, 255, 255, 0.6);
+}
+
+.footer-text {
+    color: #d1bfff;
+    font-size: 12px;
+    margin-top: 15px;
+}
+
+/* الأنيماشينز (Animations) */
+@keyframes fadeInCard {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+/* ستايل الخواريف الطائرة */
+.falling-sheep {
+    position: absolute;
+    top: -50px;
+    font-size: 24px;
+    pointer-events: none;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(105vh) rotate(360deg);
+    }
+}
